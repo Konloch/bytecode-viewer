@@ -44,8 +44,10 @@ public class PythonPluginLaunchStrategy implements PluginLaunchStrategy
         if (engine == null)
             throw new Exception("Cannot find Jython script engine! Please contact Konloch.");
 
-        Reader reader = new FileReader(file);
-        engine.eval(reader);
+        try (Reader reader = new FileReader(file))
+        {
+            engine.eval(reader);
+        }
 
         return (Plugin) engine.eval(file.getName().replace(".py", "").replace(".python", "") + "()");
     }
