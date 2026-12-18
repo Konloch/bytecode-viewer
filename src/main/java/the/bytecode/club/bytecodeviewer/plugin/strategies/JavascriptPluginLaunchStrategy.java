@@ -65,8 +65,10 @@ public class JavascriptPluginLaunchStrategy implements PluginLaunchStrategy
             bindings.put("polyglot.js.allowHostClassLookup", true);
         }
 
-        Reader reader = new FileReader(file);
-        engine.eval(reader);
+        try (Reader reader = new FileReader(file))
+        {
+            engine.eval(reader);
+        }
 
         ScriptEngine finalEngine = engine;
 
